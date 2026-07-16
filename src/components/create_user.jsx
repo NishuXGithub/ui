@@ -1,6 +1,7 @@
 import { useState } from "react";
 import EmailInput from "./email.input";
 import PasswordInput from "./pwd.input";
+import NumberInput from "./number.input";
 
 function CreateUser() {
     const [email, setEmail] = useState("");
@@ -25,16 +26,12 @@ function CreateUser() {
 
             <br />
 
-            <div>
-                <label>Age</label>
-                <br />
-                <input
-                    type="number"
-                    placeholder="Enter Age"
-                    value={age}
-                    onChange={(e) => setAge(e.target.value)}
-                />
-            </div>
+            <NumberInput
+                label="Age"
+                successEvent={(age) => {
+                    console.log("Valid Age:", age);
+                }}
+            />
 
             <br />
 
